@@ -154,6 +154,7 @@ export const estates: Estate[] = [
     images: [
       { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793045123/photo_2026-10-26_21-04-15_x5ltzy.jpg", alt: "Oliveness Garden Estate Asaba site", caption: "On-site photo" },
       { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793045123/photo_2026-10-26_21-04-01_oqimoe.jpg", alt: "Oliveness Garden Estate Asaba site view", caption: "On-site photo" },
+      { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1798449676/photo_2026-12-28_10-15-50_yw3a3g.jpg", alt: "Oliveness Garden Estate Asaba", caption: "On-site photo" },
     ],
   },
 ];

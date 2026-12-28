@@ -11,6 +11,7 @@ import { publicPolicy } from "@/data/launch";
 import { whatsappLink } from "@/data/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Countdown } from "./Countdown";
+import { Gallery } from "./Gallery";
 import { InspectionForm } from "./InspectionForm";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { OptionalEmbed } from "@/components/site/Consent";
@@ -48,7 +49,7 @@ export function EstatePage({ estate: e }: { estate: Estate }) {
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src="https://res.cloudinary.com/dgxsyq2tf/video/upload/v1793302405/Untitled_design_hqysjz.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dgxsyq2tf/video/upload/v1798449706/video_2026-12-28_10-15-57_fxauym.mp4" type="video/mp4" />
           <img src={hero} alt={e.name} className="absolute inset-0 h-full w-full object-cover" />
         </video>
         <div className="absolute inset-0 bg-hero-overlay" />
@@ -124,13 +125,31 @@ export function EstatePage({ estate: e }: { estate: Estate }) {
       {/* ── GALLERY — wider mosaic ── */}
       <section className="site-container pb-16 md:pb-20 xl:pb-28">
         <Head eyebrow="Gallery" title="See the estate" />
-        {/* YouTube video only */}
+        {/* YouTube walkthrough */}
         <div className="mt-8 w-full max-w-3xl overflow-hidden rounded-3xl">
           <OptionalEmbed
             src="https://www.youtube-nocookie.com/embed/PcUFar8W2Cg"
             title="Oliveness Garden Estate Asaba walkthrough"
           />
         </div>
+        {/* Additional estate video */}
+        <div className="mt-6 w-full max-w-3xl overflow-hidden rounded-3xl">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-video w-full rounded-3xl bg-primary object-cover"
+            aria-label="Oliveness Garden Estate Asaba — site video"
+          >
+            <source src="https://res.cloudinary.com/dgxsyq2tf/video/upload/v1798449703/video_2026-12-28_10-16-02_zwgnrd.mp4" type="video/mp4" />
+          </video>
+        </div>
+        {/* Estate photos */}
+        {gallery.length > 0 && (
+          <div className="mt-8">
+            <Gallery images={gallery} />
+          </div>
+        )}
       </section>
 
       {/* ── PLOT MAP ── */}
