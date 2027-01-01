@@ -15,6 +15,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as OurAgentsRouteImport } from './routes/our-agents'
+import { Route as OurEstateRouteImport } from './routes/our-estate'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as PropertiesRouteImport } from './routes/properties'
@@ -53,6 +54,11 @@ const FaqsRoute = FaqsRouteImport.update({
 const OurAgentsRoute = OurAgentsRouteImport.update({
   id: '/our-agents',
   path: '/our-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurEstateRoute = OurEstateRouteImport.update({
+  id: '/our-estate',
+  path: '/our-estate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/our-agents': typeof OurAgentsRoute
+  '/our-estate': typeof OurEstateRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/our-agents': typeof OurAgentsRoute
+  '/our-estate': typeof OurEstateRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/our-agents': typeof OurAgentsRoute
+  '/our-estate': typeof OurEstateRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/our-agents'
+    | '/our-estate'
     | '/privacy-policy'
     | '/projects'
     | '/properties'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/our-agents'
+    | '/our-estate'
     | '/privacy-policy'
     | '/projects'
     | '/properties'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/our-agents'
+    | '/our-estate'
     | '/privacy-policy'
     | '/projects'
     | '/properties'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   OurAgentsRoute: typeof OurAgentsRoute
+  OurEstateRoute: typeof OurEstateRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProjectsRoute: typeof ProjectsRoute
   PropertiesRoute: typeof PropertiesRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/our-agents'
       fullPath: '/our-agents'
       preLoaderRoute: typeof OurAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-estate': {
+      id: '/our-estate'
+      path: '/our-estate'
+      fullPath: '/our-estate'
+      preLoaderRoute: typeof OurEstateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   OurAgentsRoute: OurAgentsRoute,
+  OurEstateRoute: OurEstateRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProjectsRoute: ProjectsRoute,
   PropertiesRoute: PropertiesRoute,

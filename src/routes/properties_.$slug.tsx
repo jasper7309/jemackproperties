@@ -25,8 +25,10 @@ import {
 } from "lucide-react";
 import { estates } from "@/data/estates";
 import { publishedProperties as properties, statusLabels, type Property } from "@/data/properties";
+import { publicPolicy } from "@/data/launch";
 import { seo } from "@/components/site/PageShell";
 import { EstatePage } from "@/components/estate/EstatePage";
+import { PropertyCard } from "@/components/property/PropertyCard";
 import { site, whatsappLink, directionsLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 
@@ -42,10 +44,7 @@ export const Route = createFileRoute("/properties_/$slug")({
     const p = properties.find((x) => x.slug === loaderData?.slug);
     if (!p)
       return {
-        meta: [
-          { title: "Property unavailable" },
-          { name: "robots", content: "noindex" },
-        ],
+        meta: [{ title: "Property unavailable" }, { name: "robots", content: "noindex" }],
       };
     const ldJson = {
       "@context": "https://schema.org",
@@ -64,9 +63,7 @@ export const Route = createFileRoute("/properties_/$slug")({
       },
       ...(p.titleStatus
         ? {
-            additionalProperty: [
-              { "@type": "PropertyValue", name: "Title", value: p.titleStatus },
-            ],
+            additionalProperty: [{ "@type": "PropertyValue", name: "Title", value: p.titleStatus }],
           }
         : {}),
     };
@@ -104,34 +101,30 @@ function PropertyDetail() {
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 const statusBadgeCls: Record<Property["status"], string> = {
-  "pre-launch":  "bg-highlight text-white",
-  available:     "bg-status-available text-white",
-  "sold-out":    "bg-status-sold text-white",
+  "pre-launch": "bg-highlight text-white",
+  available: "bg-status-available text-white",
+  "sold-out": "bg-status-sold text-white",
   "coming-soon": "bg-primary/80 text-white",
-  enquire:       "bg-primary text-white",
+  enquire: "bg-primary text-white",
 };
 
 const highlightIcons = {
-  leaf:   Leaf,
+  leaf: Leaf,
   shield: Shield,
-  chart:  BarChart2,
-  star:   Star,
-  home:   Home,
-  key:    Key,
+  chart: BarChart2,
+  star: Star,
+  home: Home,
+  key: Key,
 };
 
 // Feature icon mapping — maps common feature keywords to a relevant icon
 function featureIcon(f: string) {
   const lc = f.toLowerCase();
-  if (lc.includes("security") || lc.includes("cctv") || lc.includes("gate"))
-    return ShieldCheck;
-  if (lc.includes("road") || lc.includes("drainage") || lc.includes("sewage"))
-    return LayoutGrid;
-  if (lc.includes("electricity") || lc.includes("power") || lc.includes("light"))
-    return Tag;
+  if (lc.includes("security") || lc.includes("cctv") || lc.includes("gate")) return ShieldCheck;
+  if (lc.includes("road") || lc.includes("drainage") || lc.includes("sewage")) return LayoutGrid;
+  if (lc.includes("electricity") || lc.includes("power") || lc.includes("light")) return Tag;
   if (lc.includes("water") || lc.includes("borehole")) return Ruler;
-  if (lc.includes("park") || lc.includes("green") || lc.includes("landscape"))
-    return Leaf;
+  if (lc.includes("park") || lc.includes("green") || lc.includes("landscape")) return Leaf;
   return ShieldCheck; // safe fallback
 }
 
@@ -159,7 +152,12 @@ function SpecTile({
         </span>
         <p
           className="text-[11px] font-semibold uppercase text-[#999] leading-tight"
-          style={{ letterSpacing: "0.04em", overflowWrap: "normal", hyphens: "none", wordBreak: "keep-all" }}
+          style={{
+            letterSpacing: "0.04em",
+            overflowWrap: "normal",
+            hyphens: "none",
+            wordBreak: "keep-all",
+          }}
         >
           {label}
         </p>
@@ -228,7 +226,12 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
 
   // Build specs — only include fields that have actual data
   const specs: { icon: React.ElementType; label: string; value: string }[] = [];
-  if (p.type) specs.push({ icon: Home, label: "Type", value: p.type.charAt(0).toUpperCase() + p.type.slice(1) });
+  if (p.type)
+    specs.push({
+      icon: Home,
+      label: "Type",
+      value: p.type.charAt(0).toUpperCase() + p.type.slice(1),
+    });
   if (p.sizes?.length) {
     // Use "Plot sizes" for land, "Sizes" for other types
     const sizeLabel = p.type === "land" ? "Plot sizes" : "Sizes";
@@ -279,14 +282,20 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
         {/* Content */}
         <div className="site-container relative z-10 flex h-full flex-col justify-end px-4 pb-10 pt-32 sm:px-6 sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40">
           <div className="max-w-[640px]">
-
             {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mb-4 hidden sm:flex items-center gap-1.5 text-[11px] text-white/50">
-              <span>Home</span>
-              <span>/</span>
-              <span>Properties</span>
-              <span>/</span>
-              <span className="text-white/80">{p.title}</span>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-4 hidden sm:flex items-center gap-1.5 text-xs text-white/65"
+            >
+              <Link to="/" className="transition hover:text-white">
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link to="/properties" className="transition hover:text-white">
+                Properties
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="truncate text-white/90">{p.title}</span>
             </nav>
 
             {/* Badges */}
@@ -298,6 +307,15 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                   {statusLabels[p.status]}
                 </span>
               )}
+              <span
+                className={
+                  p.listingType === "own"
+                    ? "inline-flex items-center rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary"
+                    : "inline-flex items-center rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary"
+                }
+              >
+                {p.listingType === "own" ? "Jemack Estate" : "Partner Listing"}
+              </span>
               <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/80 capitalize">
                 {p.type}
               </span>
@@ -316,8 +334,10 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
             </h1>
 
             {/* Developer */}
-            <p className="mt-2 text-sm font-medium text-white/65">
-              by {p.developer}
+            <p className="mt-2 text-sm font-medium text-white/75">
+              {p.listingType === "own"
+                ? "Developed by Jemack Properties"
+                : `Marketed for ${p.developer}`}
             </p>
 
             {/* Location */}
@@ -334,7 +354,10 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
             </a>
 
             {/* Description */}
-            <p className="mt-3 text-[14px] leading-relaxed text-white/70 sm:text-sm" style={{ maxWidth: "56ch" }}>
+            <p
+              className="mt-3 text-[14px] leading-relaxed text-white/70 sm:text-sm"
+              style={{ maxWidth: "56ch" }}
+            >
               {heroParagraph}
             </p>
 
@@ -377,7 +400,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                 <WhatsAppIcon className="h-4 w-4 shrink-0" aria-hidden />
                 Get Price &amp; Payment Plan
               </a>
-              {p.brochureUrl && (
+              {publicPolicy.showInternalDocuments && p.brochureUrl && (
                 <a
                   href={p.brochureUrl}
                   target="_blank"
@@ -389,7 +412,6 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                 </a>
               )}
             </div>
-
           </div>
         </div>
       </section>
@@ -422,11 +444,11 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
       )}
 
       {/* ── MAIN BODY ── */}
-      <div className="site-container py-6 sm:py-10 lg:py-14">        <div className="grid gap-10 lg:grid-cols-[1fr_340px] xl:gap-14">
-
+      <div className="site-container py-6 sm:py-10 lg:py-14">
+        {" "}
+        <div className="grid gap-10 lg:grid-cols-[1fr_340px] xl:gap-14">
           {/* ── LEFT: all property detail sections ── */}
           <div className="space-y-12">
-
             {/* ── 3. SPECIFICATIONS ── */}
             {specs.length > 0 && (
               <section>
@@ -467,9 +489,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
             {/* ── 5. FEATURES & AMENITIES ── */}
             {p.features && p.features.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold text-[#011627]">
-                  Features &amp; Amenities
-                </h2>
+                <h2 className="text-xl font-bold text-[#011627]">Features &amp; Amenities</h2>
                 <p className="mt-1 text-sm text-[#999]">As supplied by the developer.</p>
                 <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   {p.features.map((f) => {
@@ -493,7 +513,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
             )}
 
             {/* ── 6. LOCATION & NEARBY ── */}
-            {(p.landmarks && p.landmarks.length > 0) && (
+            {p.landmarks && p.landmarks.length > 0 && (
               <section>
                 <h2 className="text-xl font-bold text-[#011627]">Location &amp; Nearby</h2>
                 <p className="mt-1 text-sm text-[#999]">As supplied by the developer.</p>
@@ -508,9 +528,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-highlight" />
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-[#011627]">{p.location}</p>
-                    <p className="mt-0.5 text-xs text-[#61CE70] font-medium">
-                      Get directions →
-                    </p>
+                    <p className="mt-0.5 text-xs text-[#61CE70] font-medium">Get directions →</p>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[#999]" />
                 </a>
@@ -548,9 +566,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-highlight" />
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-[#011627]">{p.location}</p>
-                    <p className="mt-0.5 text-xs text-[#61CE70] font-medium">
-                      Get directions →
-                    </p>
+                    <p className="mt-0.5 text-xs text-[#61CE70] font-medium">Get directions →</p>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[#999]" />
                 </a>
@@ -612,12 +628,8 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
 
                 {/* CTAs */}
                 <div className="p-5">
-                  <EnquiryCTAs
-                    inspectUrl={inspectUrl}
-                    priceUrl={priceUrl}
-                    phone={primaryPhone}
-                  />
-                  {p.brochureUrl && (
+                  <EnquiryCTAs inspectUrl={inspectUrl} priceUrl={priceUrl} phone={primaryPhone} />
+                  {publicPolicy.showInternalDocuments && p.brochureUrl && (
                     <a
                       href={p.brochureUrl}
                       target="_blank"
@@ -651,6 +663,44 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
           </aside>
         </div>
       </div>
+
+      {/* ── RELATED PROPERTIES ── */}
+      {(() => {
+        const related = properties
+          .filter((x) => x.slug !== p.slug)
+          .sort((a, b) => {
+            const aScore = (a.state === p.state ? 2 : 0) + (a.type === p.type ? 1 : 0);
+            const bScore = (b.state === p.state ? 2 : 0) + (b.type === p.type ? 1 : 0);
+            return bScore - aScore;
+          })
+          .slice(0, 3);
+        if (related.length === 0) return null;
+        return (
+          <section className="border-t border-border bg-surface py-14 md:py-16">
+            <div className="site-container">
+              <div className="mb-8 flex items-end justify-between gap-4">
+                <div>
+                  <p className="eyebrow text-accent-text">More Listings</p>
+                  <h2 className="mt-2 text-2xl font-bold text-primary sm:text-3xl">
+                    Related Properties
+                  </h2>
+                </div>
+                <Link
+                  to="/properties"
+                  className="text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
+                >
+                  View all properties →
+                </Link>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((item) => (
+                  <PropertyCard key={item.slug} property={item} />
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ── 8. MOBILE FIXED BOTTOM BAR ── */}
       <div
