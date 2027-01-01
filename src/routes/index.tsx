@@ -344,7 +344,7 @@ function Index() {
         <div className="site-container grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] xl:gap-16">
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-lift">
             <img
-              src="https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793957395/IMG-20261106-WA0001_q5w1uu.jpg"
+              src="https://res.cloudinary.com/dgxsyq2tf/image/upload/v1798449676/photo_2026-12-28_10-15-50_yw3a3g.jpg"
               alt={estate.name}
               loading="lazy"
               width={1280}
