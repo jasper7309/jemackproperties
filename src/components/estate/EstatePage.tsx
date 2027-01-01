@@ -25,10 +25,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Countdown } from "./Countdown";
-import { Gallery } from "./Gallery";
+import { Gallery, type GalleryVideo } from "./Gallery";
 import { InspectionForm } from "./InspectionForm";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
-import { OptionalEmbed } from "@/components/site/Consent";
 
 function Head({
   eyebrow,
@@ -172,52 +171,29 @@ export function EstatePage({ estate: e }: { estate: Estate }) {
         </div>
       </section>
 
-      {/* ── GALLERY — wider mosaic ── */}
-      <section className="site-container pb-16 md:pb-20 xl:pb-28">
+      {/* ── GALLERY — compact asymmetric media gallery ── */}
+      <section className="site-container pb-16 md:pb-20 xl:pb-24">
         <Head eyebrow="Gallery" title="See the estate" />
-        {/* Videos side by side */}
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <div className="overflow-hidden rounded-3xl">
-            <OptionalEmbed
-              src="https://www.youtube-nocookie.com/embed/PcUFar8W2Cg"
-              title="Oliveness Garden Estate Asaba walkthrough"
-            />
-          </div>
-          <div className="overflow-hidden rounded-3xl">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              className="aspect-video w-full rounded-3xl bg-primary object-cover"
-              aria-label="Oliveness Garden Estate Asaba — site video"
-            >
-              <source
-                src="https://res.cloudinary.com/dgxsyq2tf/video/upload/v1798449703/video_2026-12-28_10-16-02_zwgnrd.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-          <div className="overflow-hidden rounded-3xl">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              className="aspect-video w-full rounded-3xl bg-primary object-cover"
-              aria-label="Oliveness Garden Estate Asaba — site video 2"
-            >
-              <source
-                src="https://res.cloudinary.com/dgxsyq2tf/video/upload/v1798802194/video_2027-01-01_12-14-15_rnugfi.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-        </div>
-        {/* Estate photos */}
-        {gallery.length > 0 && (
-          <div className="mt-8">
-            <Gallery images={gallery} />
-          </div>
-        )}
+        {(() => {
+          const sitePoster = gallery[1]?.src ?? gallery[0]?.src;
+          const estateVideos: GalleryVideo[] = [
+            {
+              id: "site-video-2",
+              title: "Site Tour Video 2",
+              kind: "mp4",
+              src: "https://res.cloudinary.com/dgxsyq2tf/video/upload/v1798802194/video_2027-01-01_12-14-15_rnugfi.mp4",
+              poster: sitePoster,
+            },
+            {
+              id: "walkthrough",
+              title: "Estate Walkthrough (YouTube)",
+              kind: "youtube",
+              src: "https://www.youtube-nocookie.com/embed/PcUFar8W2Cg",
+              poster: sitePoster,
+            },
+          ];
+          return <Gallery images={gallery} videos={estateVideos} />;
+        })()}
       </section>
 
       {/* ── PLOT MAP ── */}

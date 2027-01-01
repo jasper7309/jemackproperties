@@ -248,13 +248,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
   return (
     <main data-prop-page="" className="bg-white">
       {/* ── 1. HERO — unified across all breakpoints ── */}
-      <section
-        className="relative w-full overflow-hidden"
-        style={{
-          minHeight: "clamp(420px, 65svh, 640px)",
-          background: "#021224",
-        }}
-      >
+      <section className="relative flex min-h-[480px] w-full items-end overflow-hidden bg-primary sm:min-h-[520px] lg:min-h-[560px]">
         {/* Background image */}
         {p.image && (
           <img
@@ -265,128 +259,138 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
             loading="eager"
             width={1400}
             height={900}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: "center center" }}
+            className="absolute inset-0 h-full w-full object-cover object-center lg:object-[70%_center]"
           />
         )}
 
-        {/* Left-to-right gradient + bottom fade */}
+        {/* Mobile bottom-to-top scrim */}
         <div
-          className="absolute inset-0"
+          aria-hidden="true"
+          className="absolute inset-0 lg:hidden"
           style={{
             background:
-              "linear-gradient(to right, rgba(2,18,36,0.88) 0%, rgba(2,18,36,0.70) 40%, rgba(2,18,36,0.28) 100%), linear-gradient(to top, rgba(2,18,36,0.70) 0%, transparent 35%)",
+              "linear-gradient(to top, rgba(1,22,39,0.94) 0%, rgba(1,22,39,0.82) 55%, rgba(1,22,39,0.42) 100%)",
+          }}
+        />
+
+        {/* Desktop directional left-to-right scrim */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(1,22,39,0.94) 0%, rgba(1,22,39,0.84) 38%, rgba(1,22,39,0.42) 66%, rgba(1,22,39,0.14) 100%), linear-gradient(to top, rgba(1,22,39,0.58) 0%, transparent 40%)",
           }}
         />
 
         {/* Content */}
-        <div className="site-container relative z-10 flex h-full flex-col justify-end px-4 pb-10 pt-32 sm:px-6 sm:pb-14 sm:pt-36 lg:pb-16 lg:pt-40">
-          <div className="max-w-[640px]">
-            {/* Breadcrumb */}
+        <div className="site-container relative z-10 w-full pb-10 pt-28 sm:pb-12 sm:pt-32 lg:pb-14 lg:pt-36">
+          <div className="max-w-[580px]">
+            {/* 1. Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
-              className="mb-4 hidden sm:flex items-center gap-1.5 text-xs text-white/65"
+              className="mb-4 flex items-center gap-1.5 text-xs text-white/70"
             >
-              <Link to="/" className="transition hover:text-white">
+              <Link to="/" className="shrink-0 transition hover:text-white">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <Link to="/properties" className="transition hover:text-white">
+              <Link to="/properties" className="shrink-0 transition hover:text-white">
                 Properties
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="truncate text-white/90">{p.title}</span>
+              <span className="truncate text-white/95">{p.title}</span>
             </nav>
 
-            {/* Badges */}
-            <div className="flex flex-wrap gap-2">
-              {p.status !== "enquire" && (
-                <span
-                  className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${statusBadgeCls[p.status]}`}
-                >
-                  {statusLabels[p.status]}
-                </span>
-              )}
+            {/* 2 & 3. Listing category badge + Property type badge + Status */}
+            <div className="flex flex-wrap items-center gap-2">
               <span
                 className={
                   p.listingType === "own"
-                    ? "inline-flex items-center rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary"
-                    : "inline-flex items-center rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary"
+                    ? "inline-flex items-center rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary shadow-sm"
+                    : "inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primary shadow-sm"
                 }
               >
                 {p.listingType === "own" ? "Jemack Estate" : "Partner Listing"}
               </span>
-              <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/80 capitalize">
+              <span className="inline-flex items-center rounded-full border border-white/40 bg-primary/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm capitalize">
                 {p.type}
               </span>
+              {p.status !== "enquire" && (
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide shadow-sm ${statusBadgeCls[p.status]}`}
+                >
+                  {statusLabels[p.status]}
+                </span>
+              )}
             </div>
 
-            {/* H1 — most prominent element */}
+            {/* 4. Property title (most visually prominent element) */}
             <h1
-              className="hero-title mt-3 font-bold text-white"
+              className="hero-title mt-4 font-bold tracking-tight text-white"
               style={{
-                fontSize: "clamp(2rem, 6vw, 3.75rem)",
-                lineHeight: 1.1,
-                textShadow: "0 2px 20px rgba(2,18,36,0.6), 0 1px 4px rgba(2,18,36,0.4)",
+                fontSize: "clamp(1.75rem, 4.2vw, 3rem)",
+                lineHeight: 1.12,
+                textShadow: "0 2px 16px rgba(1,22,39,0.55)",
               }}
             >
               {p.title}
             </h1>
 
-            {/* Developer */}
-            <p className="mt-2 text-sm font-medium text-white/75">
+            {/* 5. Developer attribution */}
+            <p className="mt-2.5 text-sm font-semibold text-white/85">
               {p.listingType === "own"
                 ? "Developed by Jemack Properties"
                 : `Marketed for ${p.developer}`}
             </p>
 
-            {/* Location */}
+            {/* 6. Location */}
             <a
               href={mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex w-fit max-w-full items-start gap-1.5 text-[13px] text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
+              className="mt-2 inline-flex w-fit max-w-full items-start gap-1.5 text-sm text-white/85 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
               aria-label={`View ${p.location} on Google Maps`}
             >
-              <MapPin className="mt-px h-3.5 w-3.5 shrink-0 text-[#61CE70]" aria-hidden />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
               <span className="line-clamp-2 leading-snug">{p.location}</span>
-              <ExternalLink className="mt-px h-3 w-3 shrink-0 opacity-50" aria-hidden />
+              <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
             </a>
 
-            {/* Description */}
+            {/* 7. Short existing description */}
             <p
-              className="mt-3 text-[14px] leading-relaxed text-white/70 sm:text-sm"
-              style={{ maxWidth: "56ch" }}
+              className="mt-4 text-sm leading-relaxed text-white/85 sm:text-[15px]"
+              style={{ maxWidth: "54ch" }}
             >
               {heroParagraph}
             </p>
 
-            {/* Quick-facts chips — from property data */}
-            {((p.sizes && p.sizes.length > 0) || p.paymentSummary) && (
+            {/* 8. Property specifications / key tags */}
+            {((p.sizes && p.sizes.length > 0) || p.titleStatus || p.paymentSummary) && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.sizes?.map((s) => (
                   <span
                     key={s}
-                    className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85 backdrop-blur-sm"
+                    className="inline-flex items-center rounded-full border border-white/15 bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"
                   >
                     {s}
                   </span>
                 ))}
-                {p.paymentSummary && (
-                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85 backdrop-blur-sm">
-                    {p.paymentSummary}
+                {p.titleStatus && (
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                    {p.titleStatus}
                   </span>
                 )}
               </div>
             )}
 
-            {/* CTAs — stack full-width on mobile, row on sm+ */}
+            {/* 9 & 10. Primary enquiry CTA + Secondary payment-plan CTA */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={inspectUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-highlight px-6 py-3 text-sm font-bold text-white shadow-lift transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
               >
                 <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden />
                 Book a Free Inspection
@@ -395,7 +399,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                 href={priceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold text-white shadow-lift transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0" aria-hidden />
                 Get Price &amp; Payment Plan
@@ -405,7 +409,7 @@ function AdvertisedPropertyPage({ property: p }: { property: Property }) {
                   href={p.brochureUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/50 bg-primary/50 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent sm:w-auto"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden />
                   Download Brochure

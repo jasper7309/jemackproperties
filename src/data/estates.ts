@@ -1,4 +1,11 @@
-export type PaymentPlan = { name: string; duration: string; price: string; deposit?: string; note: string; featured?: boolean };
+export type PaymentPlan = {
+  name: string;
+  duration: string;
+  price: string;
+  deposit?: string;
+  note: string;
+  featured?: boolean;
+};
 export type PlotStatus = "available" | "reserved" | "sold";
 export type PlotZone = "residential" | "commercial";
 export type Plot = { number: number; size: string; status: PlotStatus; zone: PlotZone };
@@ -13,7 +20,10 @@ export type Estate = {
   prelaunchPrice: string;
   standardPrice: string;
   limitedOffer: { price: string; plots: number; note: string };
-  instalments: { initialDeposit: string; plans: { months: number; total: string; monthly: string }[] };
+  instalments: {
+    initialDeposit: string;
+    plans: { months: number; total: string; monthly: string }[];
+  };
   /** ISO date string. Countdown shows only when set and in the future. */
   promoEndsAt?: string | undefined;
   brochureUrl: string;
@@ -52,7 +62,11 @@ export const estates: Estate[] = [
     title: "C of O",
     prelaunchPrice: "₦0,000,000",
     standardPrice: "₦0,000,000",
-    limitedOffer: { price: "₦0,000,000", plots: 10, note: "Only 10 plots at this discounted price. First come, first served." },
+    limitedOffer: {
+      price: "₦0,000,000",
+      plots: 10,
+      note: "Only 10 plots at this discounted price. First come, first served.",
+    },
     instalments: {
       initialDeposit: "₦000,000",
       plans: [
@@ -62,7 +76,14 @@ export const estates: Estate[] = [
     },
     promoEndsAt: undefined,
     brochureUrl: "#",
-    features: ["Perimeter fence", "Paved roads", "Street lights", "Underground drainage", "24/7 security", "Green areas & playground"],
+    features: [
+      "Perimeter fence",
+      "Paved roads",
+      "Street lights",
+      "Underground drainage",
+      "24/7 security",
+      "Green areas & playground",
+    ],
     // Distances are omitted until verified on-site — they will not be displayed.
     landmarks: [
       { name: "National Open University, Asaba" },
@@ -72,9 +93,27 @@ export const estates: Estate[] = [
       { name: "Asaba-Benin Expressway" },
     ],
     paymentPlans: [
-      { name: "Outright", duration: "One-time payment", price: "₦0,000,000", note: "Best value. Immediate allocation." },
-      { name: "6 Months", duration: "Spread over 6 months", price: "₦0,000,000", deposit: "₦000,000 deposit", note: "Flexible monthly instalments.", featured: true },
-      { name: "12 Months", duration: "Spread over 12 months", price: "₦0,000,000", deposit: "₦000,000 deposit", note: "Lowest monthly commitment." },
+      {
+        name: "Outright",
+        duration: "One-time payment",
+        price: "₦0,000,000",
+        note: "Best value. Immediate allocation.",
+      },
+      {
+        name: "6 Months",
+        duration: "Spread over 6 months",
+        price: "₦0,000,000",
+        deposit: "₦000,000 deposit",
+        note: "Flexible monthly instalments.",
+        featured: true,
+      },
+      {
+        name: "12 Months",
+        duration: "Spread over 12 months",
+        price: "₦0,000,000",
+        deposit: "₦000,000 deposit",
+        note: "Lowest monthly commitment.",
+      },
     ],
     howToBuy: [
       { title: "Inspect", text: "Book a free guided inspection of the estate." },
@@ -130,7 +169,7 @@ export const estates: Estate[] = [
       },
       {
         q: "Are there building restrictions or an expected type of buildings?",
-        a: "The estate is developed for mixed use (residential and commercial). There are no general building restrictions, but buildings above 2 floors, chalets and tenement (\"face me I face you\") buildings are prohibited. Because of the estate's plan and theme, every plot is expected to have a tree in front, to promote an eco-friendly, natural, serene and healthy environment.",
+        a: 'The estate is developed for mixed use (residential and commercial). There are no general building restrictions, but buildings above 2 floors, chalets and tenement ("face me I face you") buildings are prohibited. Because of the estate\'s plan and theme, every plot is expected to have a tree in front, to promote an eco-friendly, natural, serene and healthy environment.',
       },
       {
         q: "What are the proposed amenities/facilities?",
@@ -152,9 +191,16 @@ export const estates: Estate[] = [
     plots,
     plotStatusVerified: false,
     images: [
-      { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793045123/photo_2026-10-26_21-04-15_x5ltzy.jpg", alt: "Oliveness Garden Estate Asaba site", caption: "On-site photo" },
-      { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793045123/photo_2026-10-26_21-04-01_oqimoe.jpg", alt: "Oliveness Garden Estate Asaba site view", caption: "On-site photo" },
-      { src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1798449676/photo_2026-12-28_10-15-50_yw3a3g.jpg", alt: "Oliveness Garden Estate Asaba", caption: "On-site photo" },
+      {
+        src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793045123/photo_2026-10-26_21-04-15_x5ltzy.jpg",
+        alt: "Oliveness Garden Estate Asaba site",
+        caption: "On-site photo",
+      },
+      {
+        src: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1798449676/photo_2026-12-28_10-15-50_yw3a3g.jpg",
+        alt: "Oliveness Garden Estate Asaba",
+        caption: "On-site photo",
+      },
     ],
   },
 ];
