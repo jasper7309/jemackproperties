@@ -83,7 +83,7 @@ export const properties: Property[] = [
     title: "Oliveness Garden Estate Asaba",
     description:
       "464m² plots with C of O in Ubulu-Okiti, Asaba. Buy and build in a serene, fully serviced estate.",
-    image: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1793957395/IMG-20261106-WA0001_q5w1uu.jpg",
+    image: "https://res.cloudinary.com/dgxsyq2tf/image/upload/v1798449676/photo_2026-12-28_10-15-50_yw3a3g.jpg",
     location: "Along Iselle-Mkpitime Road, Ubulu-Okiti, Aniocha South LGA, Asaba, Delta State",
     state: "Delta",
     type: "land",
